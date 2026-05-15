@@ -44,8 +44,8 @@ npm run dev            # runs on http://localhost:3000
 
 | Method | Path | Auth | Description |
 |--------|------|------|-------------|
-| POST | /register | No | Create account |
-| POST | /login | No | Get token |
+| POST | /register | yes | Create account |
+| POST | /login | yes | Get token |
 | GET | /protected | Bearer | Verify session |
 | GET | /todos | Bearer | List todos |
 | POST | /todos | Bearer | Add todo |
