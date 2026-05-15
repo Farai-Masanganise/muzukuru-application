@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+build/
+
+# Vite cache
+.vite/
+
+# Python
+venv/
+__pycache__/
+
+# env files
+.env
+
+# logs
+*.log

@@ -58,6 +58,14 @@ npm run dev            # runs on http://localhost:3000
 - Logs written to `backend/app.log`.
 
 ---
+## Screenshots
+
+### Login Page
+![Login Page](./screenshots/login.png)
+
+### Todo Page
+![Todo Page](./screenshots/todos.png)
+
 
 ## License
 
