@@ -1,10 +1,11 @@
 """
-Simple To-Do App Backend — Flask + Python 3
+Simple To-Do App Backend
 """
 import logging
 import secrets
 from functools import wraps
 
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
@@ -20,8 +21,8 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:3000"])
 
-# In-memory stores (no DB needed for this demo)
-users: dict[str, str] = {}          # username -> password (plain for demo)
+# In-memory stores
+users: dict[str, str] = {}          # username -> hashed password
 tokens: dict[str, str] = {}         # token -> username
 todos: dict[str, list] = {}         # username -> list of todo dicts
 
@@ -51,7 +52,8 @@ def register():
         return jsonify({"error": "username and password required"}), 400
     if username in users:
         return jsonify({"error": "Username taken"}), 409
-    users[username] = password
+    hashed_password = generate_password_hash(password)
+    users[username] = hashed_password
     todos[username] = []
     logger.info("Registered user: %s", username)
     return jsonify({"message": "Registered successfully"}), 201
@@ -62,7 +64,9 @@ def login():
     data = request.get_json(silent=True) or {}
     username = data.get("username", "").strip()
     password = data.get("password", "")
-    if users.get(username) != password:
+    
+    stored_hash = users.get(username)
+    if not stored_hash or not check_password_hash(stored_hash, password):
         logger.warning("Failed login for: %s", username)
         return jsonify({"error": "Invalid credentials"}), 401
     token = secrets.token_hex(32)
